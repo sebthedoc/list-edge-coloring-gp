@@ -1,4 +1,4 @@
-# Complete Proof of Omega_p = (p - 1)/2 (mod p) and W(1, b) = 0 for All Odd Primes p
+# Complete Proof of Omega_p = (p - 1)/2 (mod p) and W(1, b) = 0 (2 <= b <= p - 2) for All Odd Primes p
 
 Date: 30 Dec 2026.
 
@@ -204,7 +204,7 @@ Let G_p = (C_p disjoint union C_p) union (K_{p,p} - M_0) for an odd prime p, wit
 
     S(G_p) = T(G_p) = -2 * Omega_p (mod p),
 
-where S(G_p) is the signed count of one-factorizations of G_p. (In brief: a tau-fixed one-factorization has exactly one fixed factor M_e with e in F_p \ {0} and one free orbit of size p; fixing the factor containing {(0, 0), (1, 0)} forces its edge in V_1 to be {(t, 1), ((t + 1) mod p, 1)} with e = 2t (mod p), and shifting the codomain by -t yields a bijection with B(1, 1) counted twice, once for t and once for -t. The total sign is (-1)^{m + C(p - 2, 2)} = -1 where m = (p - 1)/2.)
+where S(G_p) is the signed count of one-factorizations of G_p. (In brief: a tau-fixed one-factorization has exactly one fixed factor M_e with e in F_p \ {0} and one free orbit of size p; fixing the factor containing {(0, 0), (1, 0)} forces its edge in V_1 to be {(t, 1), ((t + 1) mod p, 1)} with e = 2t (mod p), and shifting the codomain by -t yields a bijection with B(1, 1) counted twice, once for t and once for -t. The sign of each lifted factorization is (-1)^{m + C(p - 2, 2)} sgn(psi) = -sgn(psi), where m = (p - 1)/2.)
 
 By Theorem 1,
 

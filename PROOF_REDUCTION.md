@@ -3,14 +3,14 @@
 Date: 30 Dec 2026.
 Target: List Edge-Coloring Conjecture (Vizing 1976; Bollobas and Harris 1985; Galvin 1995, JCTB 63(1), 153-158): for every loopless multigraph G, ch'(G) = chi'(G).
 
-This document presents the literature context through 30 December 2026, a self-contained lemma on signed orthomorphisms of F_p, the weighted Burnside reduction S(G_p) = T(G_p) = -2 * Omega_p (mod p) for the two-layer cycle-bipartite graphs G_p, and the exact hyperplane codimension-2 circulant minor identity. The unconditional proof of Omega_p = (p - 1)/2 (mod p) and W(1, b) = 0 for all odd primes p, which completes the proof of AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1, is given in `PROOF_OMEGA.md`.
+This document presents the literature context through 30 December 2026, a self-contained lemma on signed orthomorphisms of F_p, the weighted Burnside reduction S(G_p) = T(G_p) = -2 * Omega_p (mod p) for the two-layer cycle-bipartite graphs G_p, and the exact hyperplane codimension-2 circulant minor identity. The unconditional proof of Omega_p = (p - 1)/2 (mod p) and W(1, b) = 0 for 2 <= b <= p - 2 and all odd primes p, which completes the proof of AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1, is given in `PROOF_OMEGA.md`.
 
 ## 1. Literature Status Through 30 Dec 2026
 
 Sources checked: arXiv API (through 30 Dec 2026), Zenodo API (through 30 Dec 2026), and web search. No paywalls, bot checks, or CAPTCHAs were encountered or bypassed.
 
 Key recent papers:
-- arXiv:2606.31702v1 (30 Jun 2026, Nandana K. Vasudevan, K. Somasundaram, et al.), "List-Coloring and Chromatic-Choosability -- A Dynamic Survey". Confirms the general List Edge-Coloring Conjecture remains open.
+- arXiv:2606.31702v1 (30 Jun 2026, Nandana K Vasudevan, K Somasundaram, and N Narayanan), "List-Coloring and Chromatic-Choosability -- A Dynamic Survey". Confirms the general List Edge-Coloring Conjecture remains open.
 - arXiv:2608.22895v2 (submitted 24 Aug 2026, revised 16 Sep 2026, Amir Jafari), "The List Edge-Coloring Conjecture for New Infinite Families". Proves the stronger online version (edge-paintability) for two new infinite families of complete graphs, K_{p-1} and K_{2p}, for every odd prime p, by establishing the signed one-factorization congruences:
   - S_{p-1} = (-2/p) (mod p) via Glynn's determinant-coefficient congruence, Frobenius expansion, a divided difference, and a single-antidiagonal Pfaffian.
   - S_{p+1} = -(-2/p) (mod p) (recovering Schauz 2014) via an F_p translation action on F_p union {infinity} and the starter sum T_p = -(2/p) (mod p).
@@ -39,7 +39,7 @@ In particular, K_{50} (where 50 = 2 * 5^2 = 7^2 + 1 = 53 - 3) is the smallest op
 
    where p is an odd prime, each C_p is a cycle of step 1 on a copy of F_p, and M_0 = {{(x, 0), (x, 1)} : x in F_p}.
    - At the base prime p = 3, C_3 = K_3, so G_3 = G_{{1, 2}} is isomorphic to the regular octahedron K_{2,2,2} (covered by Ellingham and Goddyn 1996 and Jafari's G_D with D = {1, 2}).
-   - For every odd prime p >= 5, G_p has clique number omega(G_p) = 4 < p <= omega(G_D), is strictly outside Jafari's G_D family (which requires complete layers K_p disjoint union K_p), is non-bipartite, not near-bipartite, non-planar, and not line-perfect, and does not follow from Galvin's theorem plus chi'(C_p) = 3 (coloring K_{p,p} - M_0 first leaves too few colors on C_p, while coloring C_p first leaves at most p - 2 < p - 1 colors on some cross edge).
+   - For every odd prime p >= 5, G_p has clique number omega(G_p) = 4 < p <= omega(G_D), is strictly outside Jafari's G_D family (which requires complete layers K_p disjoint union K_p), is non-bipartite, not near-bipartite, non-planar, and not line-perfect, and does not follow from the elementary worst-case sequential bound via Galvin's theorem plus chi'(C_p) = 3 (coloring K_{p,p} - M_0 first can forbid up to 2(p - 1) >= p + 1 colors on a cycle edge, while coloring C_p first with arbitrary lists of size p + 1 can leave at most p - 2 < p - 1 colors on a cross edge; with disjoint edge lists no color need be lost, so this only rules out a general guarantee from the elementary sequential bound).
    We prove that weighted Burnside under the diagonal translation tau(x, i) = ((x + 1) mod p, i) yields
 
    S(G_p) = T(G_p) = -2 * Omega_p (mod p),
@@ -51,7 +51,7 @@ In particular, K_{50} (where 50 = 2 * 5^2 = 7^2 + 1 = 53 - 3) is the smallest op
    (-1)^{b + 1} * p * det M_{{0, 1}, {0, b}}(x) = sum_{k=1}^{p-1} (omega^{-k} - omega^{k(b - 1)}) * prod_{j != k} g(omega^j).
 
 4. Exploratory observations (negative/partial results recorded honestly):
-   - For K_{2p} - (C_p disjoint union C_p), the diagonal translation trace T(d_0, d_1) is divisible by p, with orbit_sign(A, B, phi) = eps(A) eps(B) eps(phi) exactly. However, under independent layer rescaling (a, b), the relabeling sign from Jafari's Lemma 2.1 flips between a and -a (causing W(1, -1) = -W(1, 1) cancellation in the F_p^2 Burnside sum). Removing one cross matching M_0 avoids this cancellation and reduces to Q(p, 1, 1) = Total/p mod p (computed for p = 5, 7, 11: Q = 3, 15, 1143, residues 3, 1, 10 mod p). No closed-form evaluation of Q(p, 1, 1) mod p was found.
+   - For K_{2p} - (C_p disjoint union C_p), the diagonal translation trace T(d_0, d_1) is divisible by p, with orbit_sign(A, B, phi) = eps(A) eps(B) eps(phi) exactly. However, under independent layer rescaling (a, b), the relabeling sign from Jafari's Lemma 2.1 flips between a and -a (causing cancellation U(1, -1) = -U(1, 1) for the corresponding exploratory paired weight U in the F_p^2 Burnside sum, distinct from the partial-orthomorphism sum W(a, b) of `PROOF_OMEGA.md`). Removing one cross matching M_0 avoids this cancellation and reduces to Q(p, 1, 1) = Total/p mod p (computed for p = 5, 7, 11: Q = 3, 15, 1143, residues 3, 1, 10 mod p). No closed-form evaluation of Q(p, 1, 1) mod p was found.
    - For K_{q+1} with q = p^r (for example q = 9, K_{10}), the additive group F_9 preserves factorization signs and gives S_{10} = F_+(F_9) (mod 3), but direct enumeration of all 9 starters in F_9 gives F_+(F_9) = 9 = 0 (mod 3) (consistent with 7!! | S_{10}). For K_{50} (q = 49 = 7^2), 7^7 | 47!! | S_{50}, so a mod 7 argument cannot detect S_{50} != 0.
    - For G = (C_p disjoint union C_p) union union_{d in D} M_d with |D| = p - 2 and D = F_p \ {c, -c}, p = 11 and c = 4 gives T = -66 = 0 (mod 11), so individual proper deletions of size 2 do not always have nonzero tau-fixed trace mod p.
    - For s = 3 and s = 4 (partial orthomorphisms on F_p \ {0, ..., s - 1}), the residues mod p for p in {5, 7, 11, 13} show no obvious simple closed form (s = 3: -1, 3, 2, 6; s = 4: 1, -3, -5, 6), indicating that s = 1 and s = 2 are genuinely special.
@@ -70,7 +70,7 @@ Proof:
 Let (F_p, +) act on O_p by (a . phi)(u) = phi(u + a) - phi(a) for a in F_p, extending each phi in O_p to F_p by setting phi(0) = 0.
 1. Well-defined: (a . phi)(0) = 0, and (a . phi)(u) - u = (phi(u + a) - (u + a)) - (phi(a) - a), which is a bijection on F_p fixing 0.
 2. Group action: (b . (a . phi))(u) = (a . phi)(u + b) - (a . phi)(b) = phi(u + a + b) - phi(a + b) = ((a + b) . phi)(u).
-3. Sign invariance: As a permutation of F_p, a . phi = tau_{-phi(a)} o phi o tau_a, where tau_t(x) = x + t. Since p is odd, every translation tau_t is a p-cycle and therefore even. Hence sgn(a . phi) = sgn(phi).
+3. Sign invariance: As a permutation of F_p, a . phi = tau_{-phi(a)} o phi o tau_a, where tau_t(x) = x + t. Since p is odd, every nonzero translation tau_t is a p-cycle and therefore even, and the identity tau_0 is also even. Hence sgn(a . phi) = sgn(phi).
 4. Fixed points: phi is fixed by all a in F_p iff phi(u + a) = phi(u) + phi(a) for all u, a in F_p, i.e., phi is an additive homomorphism of F_p. Thus phi(u) = c u for some c in F_p \ {0, 1}.
 5. Sign of fixed points: By Zolotarev's lemma, sgn(u -> c u) = (c/p) (the Legendre symbol) on F_p^*.
 Every non-fixed orbit has size p, so

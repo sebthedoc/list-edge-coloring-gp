@@ -30,9 +30,11 @@ references:
     title: "List-Coloring and Chromatic-Choosability -- A Dynamic Survey"
     authors:
       - family-names: "Vasudevan"
-        given-names: "Nandana K."
+        given-names: "Nandana K"
       - family-names: "Somasundaram"
-        given-names: "K."
+        given-names: "K"
+      - family-names: "Narayanan"
+        given-names: "N"
     year: 2026
     identifiers:
       - type: other

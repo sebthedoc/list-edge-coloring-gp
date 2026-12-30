@@ -25,7 +25,7 @@ where each C_p is a cycle of step 1 on a copy of F_p and M_0 = {{(x, 0), (x, 1)}
 
    AT(L(G_p)) = chi'_P(G_p) = chi'_l(G_p) = chi'(G_p) = p + 1.
 
-At the base prime p = 3, C_3 = K_3, so G_3 is isomorphic to the regular octahedron K_{2,2,2} (covered by Ellingham and Goddyn 1996 and by Jafari's G_D family with D = {1, 2}). For every odd prime p >= 5, G_p has clique number omega(G_p) = 4 < p <= omega(G_D), is non-bipartite, not near-bipartite, non-planar, and not line-perfect, and cannot be obtained by supergraph restriction or sequential Galvin coloring from any previously established family (compare arXiv:2608.22895v2 and arXiv:2606.31702v1).
+At the base prime p = 3, C_3 = K_3, so G_3 is isomorphic to the regular octahedron K_{2,2,2} (covered by Ellingham and Goddyn 1996 and by Jafari's G_D family with D = {1, 2}). For every odd prime p >= 5, G_p has clique number omega(G_p) = 4 < p <= omega(G_D), is non-bipartite, not near-bipartite, non-planar, and not line-perfect, and is not directly covered by supergraph restriction with Delta(H) <= p + 1 or by the elementary worst-case sequential Galvin bound (compare arXiv:2608.22895v2 and arXiv:2606.31702v1).
 
 ## Exact Verification Scope
 
