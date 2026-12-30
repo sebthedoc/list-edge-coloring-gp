@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software or proof package, please cite it as below."
+title: "An Unconditional Infinite Family for the List Edge-Coloring Conjecture via Circulant Minors"
+version: "v1.0.0"
+date-released: "2026-12-30"
+license: "Apache-2.0"
+authors:
+  - family-names: "Sonntag"
+    given-names: "Sebastian"
+    affiliation: "Tampere University"
+keywords:
+  - "list edge-coloring conjecture"
+  - "edge-paintability"
+  - "Alon-Tarsi number"
+  - "one-factorization"
+  - "circulant minor"
+  - "partial orthomorphism"
+references:
+  - type: article
+    title: "The List Edge-Coloring Conjecture for New Infinite Families"
+    authors:
+      - family-names: "Jafari"
+        given-names: "Amir"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2608.22895"
+        description: "arXiv preprint identifier"
+  - type: article
+    title: "List-Coloring and Chromatic-Choosability -- A Dynamic Survey"
+    authors:
+      - family-names: "Vasudevan"
+        given-names: "Nandana K."
+      - family-names: "Somasundaram"
+        given-names: "K."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2606.31702"
+        description: "arXiv preprint identifier"
