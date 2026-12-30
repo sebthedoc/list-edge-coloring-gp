@@ -1,3 +1,5 @@
+> Note (30 December 2026). Prior work: U. Schauz, arXiv:1705.00484 (2017), ran the sign-sum test on all regular graphs with at most 10 vertices, so G_3 (6 vertices) and G_5 (10 vertices) were already covered by that computation (our gate's reading of the paper and its own sum; the program was not rerun). The first case not covered by it is p = 7. What is new here is the uniform statement for every odd prime; we found no earlier proof of it (arXiv, Zenodo, DataCite, GitHub and web searches, 30 December 2026; not exhaustive). The colouring result and Theorem 1 are now checked in Lean 4 (`ListEdge.lean`, `STATEMENT.md` in the site repository and the companion repository). Lean does not check the Pfaffian-sign identity S(G_p) = T(G_p) = -2 * Omega_p (mod p) used in this text; it uses its own vertex-sign argument.
+
 # List Edge-Coloring Conjecture: Literature Context and Algebraic Reduction for G_p
 
 Date: 30 Dec 2026.
